@@ -1,0 +1,134 @@
+/* =========================================================
+   Estilos propios (por encima de Bootstrap 5)
+   Para cambiar el color principal, tocá --bs-primary y --bs-primary-rgb
+   ========================================================= */
+
+:root {
+  --bs-primary: #1f6feb;
+  --bs-primary-rgb: 31, 111, 235;
+  --bs-link-color: #1f6feb;
+  --bs-link-hover-color: #1858bd;
+  --bs-body-font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --altura-nav: 64px;
+}
+
+[data-bs-theme="dark"] {
+  --bs-primary: #58a6ff;
+  --bs-primary-rgb: 88, 166, 255;
+  --bs-link-color: #58a6ff;
+  --bs-link-hover-color: #79b8ff;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--altura-nav); }
+body { line-height: 1.65; }
+
+/* Botones con el color principal propio */
+.btn-primary {
+  --bs-btn-bg: var(--bs-primary);
+  --bs-btn-border-color: var(--bs-primary);
+  --bs-btn-hover-bg: var(--bs-link-hover-color);
+  --bs-btn-hover-border-color: var(--bs-link-hover-color);
+  --bs-btn-active-bg: var(--bs-link-hover-color);
+}
+[data-bs-theme="dark"] .btn-primary { --bs-btn-color: #0d1117; --bs-btn-hover-color: #0d1117; }
+.btn-outline-primary {
+  --bs-btn-color: var(--bs-primary);
+  --bs-btn-border-color: var(--bs-primary);
+  --bs-btn-hover-bg: var(--bs-primary);
+  --bs-btn-hover-border-color: var(--bs-primary);
+  --bs-btn-active-bg: var(--bs-primary);
+}
+
+/* Navbar */
+.navbar { backdrop-filter: saturate(180%) blur(8px); }
+.navbar .nav-link.active { color: var(--bs-primary) !important; font-weight: 600; }
+
+/* Hero */
+.hero {
+  min-height: 88vh;
+  padding: calc(var(--altura-nav) + 3rem) 0 3rem;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(var(--bs-primary-rgb), .12), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(var(--bs-primary-rgb), .08), transparent 40%);
+}
+.avatar {
+  width: 220px; height: 220px; border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid rgba(var(--bs-primary-rgb), .35);
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, .12);
+}
+.avatar-iniciales {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 4.5rem; font-weight: 700; color: var(--bs-primary);
+  background: rgba(var(--bs-primary-rgb), .08);
+}
+
+/* Secciones */
+.seccion { padding: 5rem 0; }
+.titulo-seccion {
+  font-weight: 700; margin-bottom: 2rem;
+  display: table; position: relative; padding-bottom: .5rem;
+}
+.titulo-seccion::after {
+  content: ""; position: absolute; left: 0; bottom: 0;
+  width: 48px; height: 4px; border-radius: 2px; background: var(--bs-primary);
+}
+.text-center .titulo-seccion::after { left: 50%; transform: translateX(-50%); }
+
+.datos-rapidos li { margin-bottom: .75rem; }
+.datos-rapidos i { color: var(--bs-primary); margin-right: .5rem; }
+
+/* Línea de tiempo (experiencia) */
+.timeline { border-left: 3px solid rgba(var(--bs-primary-rgb), .3); padding-left: 1.5rem; }
+.item-timeline { position: relative; padding-bottom: 2rem; }
+.item-timeline:last-child { padding-bottom: 0; }
+.item-timeline::before {
+  content: ""; position: absolute; left: calc(-1.5rem - 9px); top: .45rem;
+  width: 15px; height: 15px; border-radius: 50%;
+  background: var(--bs-body-bg); border: 3px solid var(--bs-primary);
+}
+.item-timeline ul { padding-left: 1.1rem; margin-bottom: 0; }
+.fecha { font-weight: 500; color: var(--bs-body-color) !important; background: var(--bs-body-bg) !important; }
+
+/* Chips de habilidades */
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips span {
+  padding: .35rem .8rem; border-radius: 999px; font-size: .9rem;
+  background: rgba(var(--bs-primary-rgb), .1); color: var(--bs-body-color);
+  border: 1px solid rgba(var(--bs-primary-rgb), .25);
+}
+
+/* Tarjetas */
+.card { transition: transform .2s ease, box-shadow .2s ease; }
+.card-proyecto:hover { transform: translateY(-4px); box-shadow: 0 .75rem 1.5rem rgba(0, 0, 0, .12) !important; }
+.card-proyecto img { aspect-ratio: 16 / 9; object-fit: cover; }
+
+.proyecto-vacio {
+  border: 2px dashed rgba(var(--bs-primary-rgb), .35);
+  border-radius: 1rem; padding: 3rem 1.5rem;
+  background: rgba(var(--bs-primary-rgb), .04);
+}
+.proyecto-vacio > .bi { font-size: 2.5rem; color: var(--bs-primary); }
+
+/* Animación al aparecer */
+.aparecer { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+.aparecer.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .aparecer { opacity: 1; transform: none; transition: none; }
+  .card { transition: none; }
+}
+
+@media (max-width: 575.98px) {
+  .seccion { padding: 3.5rem 0; }
+  .avatar { width: 160px; height: 160px; }
+  .avatar-iniciales { font-size: 3.2rem; }
+  .hero { min-height: auto; }
+}
+
+@media print {
+  .navbar, #btn-tema, .toast-container { display: none !important; }
+  .hero { min-height: auto; padding-top: 1rem; }
+  .aparecer { opacity: 1; transform: none; }
+}
